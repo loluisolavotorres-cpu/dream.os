@@ -1,0 +1,230 @@
+:root {
+  color-scheme: dark;
+  --bg: #07101c;
+  --window: rgba(255, 255, 255, 0.14);
+  --window-border: rgba(255, 255, 255, 0.22);
+  --window-highlight: rgba(255, 255, 255, 0.32);
+  --text: #f7f9fc;
+  --muted: #cbd6e1;
+  --accent: #8ec6ff;
+  --accent-strong: #c4e8ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', 'Frutiger', sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top left, rgba(142, 198, 255, 0.2), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(255, 255, 255, 0.08), transparent 18%),
+    linear-gradient(180deg, #0b1724 0%, #07101c 55%, #091423 100%);
+  overflow: hidden;
+}
+
+.desktop {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  padding: 30px;
+}
+
+.desktop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 12%),
+    radial-gradient(circle at 80% 15%, rgba(142, 198, 255, 0.06), transparent 18%);
+  pointer-events: none;
+}
+
+.desktop-icons {
+  position: absolute;
+  left: 30px;
+  top: 30px;
+  display: grid;
+  gap: 24px;
+}
+
+.icon {
+  width: 100px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.icon-image {
+  width: 100%;
+  height: 100px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 22px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+  font-size: 40px;
+  line-height: 1;
+}
+
+.icon-label {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.window {
+  position: absolute;
+  width: 420px;
+  min-height: 260px;
+  border: 1px solid var(--window-border);
+  border-radius: 24px;
+  background: var(--window);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.window-1 {
+  left: 180px;
+  top: 80px;
+}
+
+.window-2 {
+  left: 190px;
+  top: 320px;
+}
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08));
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+}
+
+.title {
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(248, 251, 255, 0.95);
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+}
+
+.control {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.control:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.window-content {
+  padding: 24px;
+}
+
+.window-content h1 {
+  margin: 0 0 10px;
+  font-size: 1.65rem;
+}
+
+.window-content p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.status-card {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  display: grid;
+  gap: 10px;
+}
+
+.file-list {
+  display: grid;
+  gap: 14px;
+}
+
+.file-item {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--text);
+}
+
+.taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  background: rgba(9, 18, 33, 0.92);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+}
+
+.start-button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  background: linear-gradient(145deg, rgba(142,198,255,0.22), rgba(255,255,255,0.12));
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.taskbar-center,
+.taskbar-right {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 760px) {
+  .desktop {
+    padding: 18px;
+  }
+
+  .window {
+    width: calc(100% - 40px);
+    left: 20px !important;
+  }
+
+  .window-1,
+  .window-2 {
+    top: auto;
+  }
+
+  .window-1 {
+    top: 90px;
+  }
+
+  .window-2 {
+    top: 390px;
+  }
+}
