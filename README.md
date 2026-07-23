@@ -34,6 +34,16 @@ To create the package yourself:
 
 Once downloaded, open `index.html` in a browser to run the glossy Aero OS mockup.
 
+## Windows Executable
+
+Run the wrapper packaging script to create a Windows executable:
+
+```bash
+./package-win.sh
+```
+
+After packaging, the executable will be available in the `dist/` folder.
+
 ## Demo
 
 Open `index.html` in a browser to view a glossy Aero-style desktop mockup with draggable windows and interactive controls.

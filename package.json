@@ -1,0 +1,14 @@
+{
+  "name": "dream-os",
+  "version": "0.1.0",
+  "description": "A glossy Frutiger Aero OS demo wrapped as a desktop app.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package:win": "electron-packager . dream-os --platform=win32 --arch=x64 --out=dist --overwrite --asar --icon=assets/app-icon.ico --app-bundle-id=com.dreamos.app --app-version=0.1.0"
+  },
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-packager": "^17.1.0"
+  }
+}
